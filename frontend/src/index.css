@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* Border radius for consistent rounded corners (8-12px range) */
+        --radius: 0.75rem;
+        
+        /* Light mode color tokens using OKLCH color space */
+        /* Neutral grayscale theme with subtle indigo accent (#6366F1) */
+        --background: 0.98 0 0;
+        --foreground: 0.20 0 0;
+        --card: 0.99 0 0;
+        --card-foreground: 0.20 0 0;
+        --popover: 0.99 0 0;
+        --popover-foreground: 0.20 0 0;
+        
+        /* Primary accent color - indigo (#6366F1) */
+        --primary: 0.55 0.22 262;
+        --primary-foreground: 0.99 0 0;
+        
+        /* Secondary colors with subtle tint */
+        --secondary: 0.96 0.01 262;
+        --secondary-foreground: 0.20 0 0;
+        
+        /* Muted backgrounds and text */
+        --muted: 0.96 0 0;
+        --muted-foreground: 0.50 0 0;
+        
+        /* Accent colors */
+        --accent: 0.96 0.01 262;
+        --accent-foreground: 0.20 0 0;
+        
+        /* Destructive/error colors */
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.99 0 0;
+        
+        /* Border and input colors - light and subtle */
+        --border: 0.92 0 0;
+        --input: 0.92 0 0;
+        --ring: 0.55 0.22 262;
+        
+        /* Chart colors */
+        --chart-1: 0.646 0.222 41.116;
+        --chart-2: 0.6 0.118 184.704;
+        --chart-3: 0.398 0.07 227.392;
+        --chart-4: 0.828 0.189 84.429;
+        --chart-5: 0.769 0.188 70.08;
+        
+        /* Sidebar colors with glassmorphism support */
+        --sidebar: 0.99 0 0;
+        --sidebar-foreground: 0.20 0 0;
+        --sidebar-primary: 0.55 0.22 262;
+        --sidebar-primary-foreground: 0.99 0 0;
+        --sidebar-accent: 0.96 0.01 262;
+        --sidebar-accent-foreground: 0.20 0 0;
+        --sidebar-border: 0.92 0 0;
+        --sidebar-ring: 0.55 0.22 262;
+    }
+
+    .dark {
+        /* Dark mode color tokens using OKLCH color space */
+        /* Maintains neutral grayscale with indigo accent */
+        --background: 0.15 0 0;
+        --foreground: 0.95 0 0;
+        --card: 0.18 0 0;
+        --card-foreground: 0.95 0 0;
+        --popover: 0.20 0 0;
+        --popover-foreground: 0.95 0 0;
+        
+        /* Primary accent - brighter indigo for dark mode */
+        --primary: 0.65 0.25 262;
+        --primary-foreground: 0.98 0 0;
+        
+        /* Secondary colors */
+        --secondary: 0.25 0.01 262;
+        --secondary-foreground: 0.95 0 0;
+        
+        /* Muted backgrounds and text */
+        --muted: 0.25 0 0;
+        --muted-foreground: 0.65 0 0;
+        
+        /* Accent colors */
+        --accent: 0.30 0.02 262;
+        --accent-foreground: 0.95 0 0;
+        
+        /* Destructive/error colors */
+        --destructive: 0.60 0.22 27;
+        --destructive-foreground: 0.98 0 0;
+        
+        /* Border and input colors */
+        --border: 0.30 0 0;
+        --input: 0.30 0 0;
+        --ring: 0.65 0.25 262;
+        
+        /* Chart colors for dark mode */
+        --chart-1: 0.488 0.243 264.376;
+        --chart-2: 0.696 0.17 162.48;
+        --chart-3: 0.769 0.188 70.08;
+        --chart-4: 0.627 0.265 303.9;
+        --chart-5: 0.645 0.246 16.439;
+        
+        /* Sidebar colors for dark mode */
+        --sidebar: 0.18 0 0;
+        --sidebar-foreground: 0.95 0 0;
+        --sidebar-primary: 0.65 0.25 262;
+        --sidebar-primary-foreground: 0.98 0 0;
+        --sidebar-accent: 0.25 0.01 262;
+        --sidebar-accent-foreground: 0.95 0 0;
+        --sidebar-border: 0.30 0 0;
+        --sidebar-ring: 0.65 0.25 262;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+/* Custom animations for smooth transitions */
+@layer utilities {
+    .animate-in {
+        animation-name: fadeIn;
+        animation-duration: 0.5s;
+        animation-timing-function: ease-out;
+    }
+    
+    .fade-in {
+        animation-name: fadeIn;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
